@@ -1,0 +1,76 @@
+.vc-chinfo-tab-bar {
+    border-bottom: 1px solid var(--border-subtle);
+    margin: 0 12px;
+    display: flex;
+    align-items: stretch;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.vc-chinfo-tab {
+    border-bottom: 2px solid transparent;
+    color: var(--interactive-icon-default);
+    cursor: pointer;
+    line-height: 14px;
+}
+
+.vc-chinfo-tab:where(.vc-chinfo-selected, :hover, :focus) {
+    border-bottom-color: var(--interactive-icon-active);
+}
+
+.vc-chinfo-tab-content {
+    margin: 1em;
+}
+
+.vc-chinfo-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1em;
+}
+
+.vc-chinfo-pair {
+    color: var(--text-default);
+    min-width: 0;
+}
+
+.vc-chinfo-value {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.vc-chinfo-scroller {
+    max-height: 500px;
+}
+
+.vc-chinfo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-default);
+}
+
+.vc-chinfo-row:hover {
+    background-color: var(--background-mod-subtle);
+}
+
+.vc-chinfo-muted {
+    color: var(--text-muted);
+}
+
+.vc-chinfo-overwrite {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-default);
+}
+
+.vc-chinfo-allow {
+    color: var(--text-feedback-positive);
+}
+
+.vc-chinfo-deny {
+    color: var(--text-feedback-critical);
+}
