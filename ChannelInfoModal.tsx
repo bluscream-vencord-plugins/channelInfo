@@ -42,7 +42,7 @@ interface ModalProps {
 }
 
 function ChannelInfoModal({ channelId, modalProps }: ModalProps) {
-    const channel = useStateFromStores([ChannelStore], () => ChannelStore.getChannel(channelId));
+    const channel = useStateFromStores([ChannelStore], () => ChannelStore.getChannel(channelId), [channelId]);
 
     useEffect(() => {
         if (!channel) modalProps.onClose();
