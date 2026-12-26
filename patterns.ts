@@ -6,6 +6,9 @@
 
 /** Everything this plugin matches against Discord's code or data. */
 export const PATTERNS = {
+    /** Context menus that get the Channel Info item, and the item's id. */
+    menus: ["channel-context", "thread-context", "gdm-context"],
+    menuItemId: "vc-channel-info",
     /** Code of Discord's hook that requests a server's voice channel statuses. */
     useChannelStatus: [".hasRequestedStatuses(", ".getChannelStatus(", "useEffect"],
     /** Store holding when a voice channel's current session started. */

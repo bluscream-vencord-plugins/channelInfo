@@ -5,19 +5,29 @@
  */
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
-import definePlugin from "@utils/types";
+import { definePluginSettings } from "@api/Settings";
+import definePlugin, { OptionType } from "@utils/types";
 import { Channel } from "@vencord/discord-types";
 import { Menu } from "@webpack/common";
 
 import { openChannelInfoModal } from "./ChannelInfoModal";
+import { PATTERNS } from "./patterns";
+
+const settings = definePluginSettings({
+    menuItem: {
+        type: OptionType.BOOLEAN,
+        description: "Show Channel Info in the context menu of channels, threads and group chats.",
+        default: true
+    }
+});
 
 const ChannelMenuPatch: NavContextMenuPatchCallback = (children, { channel, thread }: { channel?: Channel; thread?: Channel; }) => {
     const target = thread ?? channel;
-    if (!target) return;
+    if (!target || !settings.store.menuItem) return;
 
     children.push(
         <Menu.MenuItem
-            id="vc-channel-info"
+            id={PATTERNS.menuItemId}
             label="Channel Info"
             action={() => openChannelInfoModal(target)}
         />
@@ -28,9 +38,6 @@ export default definePlugin({
     name: "ChannelInfo",
     description: "Shows info about a channel, including the configured and used voice region, status and permission overwrites.",
     authors: [{ name: "Bluscream", id: 467777925790564352n }],
-    contextMenus: {
-        "channel-context": ChannelMenuPatch,
-        "thread-context": ChannelMenuPatch,
-        "gdm-context": ChannelMenuPatch,
-    }
+    settings,
+    contextMenus: Object.fromEntries(PATTERNS.menus.map(menu => [menu, ChannelMenuPatch]))
 });
